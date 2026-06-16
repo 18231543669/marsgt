@@ -1,0 +1,501 @@
+﻿Gene,Category
+BANK1,B1 B
+RALGPS2,B1 B
+OSBPL10,B1 B
+ARHGAP24,B1 B
+MS4A1,B1 B
+AFF3,B1 B
+EBF1,B1 B
+BLK,B1 B
+CDK14,B1 B
+CD74,B1 B
+MARCH1,B1 B
+WDFY4,B1 B
+LINC00926,B1 B
+PAX5,B1 B
+ADAM28,B1 B
+CCSER1,B1 B
+COBLL1,B1 B
+SETBP1,B1 B
+TBC1D9,B1 B
+HLA-DQA1,B1 B
+TRIO,B1 B
+KHDRBS2,B1 B
+PLEKHG1,B1 B
+EZR,B1 B
+HLA-DRA,B1 B
+PRKCB,B1 B
+AP002075.1,B1 B
+PPP3CA,B1 B
+LYN,B1 B
+SEL1L3,B1 B
+SIPA1L3,B1 B
+FCRL1,B1 B
+CD83,B1 B
+MGAT5,B1 B
+BCL2,B1 B
+PLCG2,B1 B
+RIPOR2,B1 B
+NCOA3,B1 B
+PRDM2,B1 B
+GNG7,B1 B
+COL19A1,B1 B
+CAMK1D,B1 B
+TPD52,B1 B
+FCHSD2,B1 B
+UVRAG,B1 B
+ZCCHC7,B1 B
+HLA-DRB1,B1 B
+VOPP1,B1 B
+DENND5B,B1 B
+ADAM19,B1 B
+TCF7L2,CD16+ Mono
+MTSS1,CD16+ Mono
+FAM49A,CD16+ Mono
+LYN,CD16+ Mono
+SAT1,CD16+ Mono
+SLC8A1,CD16+ Mono
+NAMPT,CD16+ Mono
+NEAT1,CD16+ Mono
+CTSS,CD16+ Mono
+GRK3,CD16+ Mono
+PSAP,CD16+ Mono
+PECAM1,CD16+ Mono
+UTRN,CD16+ Mono
+FRY,CD16+ Mono
+RNF149,CD16+ Mono
+MS4A7,CD16+ Mono
+SAMSN1,CD16+ Mono
+FTH1,CD16+ Mono
+WARS,CD16+ Mono
+ZEB2,CD16+ Mono
+TBXAS1,CD16+ Mono
+MCTP1,CD16+ Mono
+PAPSS2,CD16+ Mono
+LRRFIP1,CD16+ Mono
+FCGR3A,CD16+ Mono
+LYST,CD16+ Mono
+CYTIP,CD16+ Mono
+COTL1,CD16+ Mono
+RNF144B,CD16+ Mono
+DOCK5,CD16+ Mono
+POU2F2,CD16+ Mono
+TNFRSF1B,CD16+ Mono
+IRAK3,CD16+ Mono
+DOCK2,CD16+ Mono
+VMP1,CD16+ Mono
+FTL,CD16+ Mono
+RIN3,CD16+ Mono
+TBC1D8,CD16+ Mono
+TYMP,CD16+ Mono
+LST1,CD16+ Mono
+SBF2,CD16+ Mono
+NOTCH2,CD16+ Mono
+SIPA1L1,CD16+ Mono
+RAP1GAP2,CD16+ Mono
+AIF1,CD16+ Mono
+ACTB,CD16+ Mono
+SMAP2,CD16+ Mono
+SVIL,CD16+ Mono
+CD86,CD16+ Mono
+XYLT1,CD16+ Mono
+NKAIN2,HSC
+RNF220,HSC
+MSI2,HSC
+MEIS1,HSC
+CDK6,HSC
+CALN1,HSC
+CHRM3,HSC
+ERG,HSC
+ZNF385D,HSC
+ATP8B4,HSC
+MSRB3,HSC
+NRIP1,HSC
+PRKG1,HSC
+ANGPT1,HSC
+AJ009632.2,HSC
+ETV6,HSC
+ANKRD28,HSC
+CASC15,HSC
+MED12L,HSC
+SSBP2,HSC
+ZNF521,HSC
+DACH1,HSC
+MIR99AHG,HSC
+LRBA,HSC
+TAFA2,HSC
+GPC5,HSC
+ELMO1,HSC
+INPP4B,HSC
+ITGA9,HSC
+LINC01122,HSC
+RUNX1,HSC
+CACNB2,HSC
+PROM1,HSC
+DANT2,HSC
+CCDC171,HSC
+NAALADL2,HSC
+MAML3,HSC
+ADGRG6,HSC
+NEGR1,HSC
+RERE,HSC
+ST8SIA6,HSC
+PDZD2,HSC
+RBPMS,HSC
+ATP2C1,HSC
+PRKG2,HSC
+ZNF804A,HSC
+GUCY1A1,HSC
+COL24A1,HSC
+AL589693.1,HSC
+CRHBP,HSC
+SYNE2,ILC
+SYNE1,ILC
+ID2,ILC
+DIP2A,ILC
+SLFN12L,ILC
+GNLY,ILC
+JUN,ILC
+PLCG2,ILC
+ARL4C,ILC
+ZAP70,ILC
+RNF213,ILC
+MYO1F,ILC
+KLRC2,ILC
+ABHD17A,ILC
+AL021155.5,ILC
+LINC00342,ILC
+SNHG5,ILC
+CROCC,ILC
+RASA3,ILC
+RNF166,ILC
+PYHIN1,ILC
+IER2,ILC
+SAMD3,ILC
+BTG1,ILC
+MYOM2,ILC
+SRRM2,ILC
+MYBL1,ILC
+TSPAN32,ILC
+SLC38A2,ILC
+AKNA,ILC
+EFHD2,ILC
+TEX14,ILC
+SERPINB9,ILC
+MACF1,ILC
+TMC8,ILC
+CCL5,ILC
+ITGAX,ILC
+HIST1H3D,ILC
+HIST1H4C,ILC
+RPLP2,ILC
+ZFP36L2,ILC
+TCF25,ILC
+GBP5,ILC
+CEP78,ILC
+RPS15A,ILC
+ADGRG1,ILC
+IL18RAP,ILC
+ADCY7,ILC
+PRF1,ILC
+GOLGA8B,ILC
+SSBP2,Lymph prog
+EBF1,Lymph prog
+MME,Lymph prog
+BACH2,Lymph prog
+MSI2,Lymph prog
+ARPP21,Lymph prog
+LDLRAD4,Lymph prog
+PTMA,Lymph prog
+TOP2B,Lymph prog
+KCNQ5,Lymph prog
+IGLL1,Lymph prog
+PRKCE,Lymph prog
+TCF4,Lymph prog
+TTC7A,Lymph prog
+AFF3,Lymph prog
+PAX5,Lymph prog
+HMGB1,Lymph prog
+AKAP12,Lymph prog
+MIR181A1HG,Lymph prog
+SCMH1,Lymph prog
+AUTS2,Lymph prog
+SOX4,Lymph prog
+RCSD1,Lymph prog
+FHIT,Lymph prog
+STMN1,Lymph prog
+ERG,Lymph prog
+ACTG1,Lymph prog
+CD79B,Lymph prog
+AC068587.4,Lymph prog
+PAG1,Lymph prog
+SPTBN1,Lymph prog
+ZNF704,Lymph prog
+SMC4,Lymph prog
+CMTM7,Lymph prog
+TUBA1B,Lymph prog
+DIAPH3,Lymph prog
+AL589693.1,Lymph prog
+PITPNM2,Lymph prog
+CDK14,Lymph prog
+PHACTR1,Lymph prog
+GALNT14,Lymph prog
+MYLK,Lymph prog
+UHRF1,Lymph prog
+TUBB,Lymph prog
+TMEM131L,Lymph prog
+IKZF2,Lymph prog
+BRIP1,Lymph prog
+RAPGEF5,Lymph prog
+ERGIC1,Lymph prog
+PKD2,Lymph prog
+ZNF385D,MK/E prog
+CDK6,MK/E prog
+XACT,MK/E prog
+KIAA1211,MK/E prog
+TAFA2,MK/E prog
+STXBP5,MK/E prog
+RYR3,MK/E prog
+PDZD8,MK/E prog
+GNAQ,MK/E prog
+MED12L,MK/E prog
+ANKRD28,MK/E prog
+CDC42BPA,MK/E prog
+EEF1A1,MK/E prog
+ST8SIA6,MK/E prog
+SLC39A8,MK/E prog
+FHIT,MK/E prog
+ZNF521,MK/E prog
+RPS2,MK/E prog
+RPL3,MK/E prog
+KCNQ5,MK/E prog
+ZNF804A,MK/E prog
+HNRNPA1,MK/E prog
+ATP2C1,MK/E prog
+ETV6,MK/E prog
+RPS6,MK/E prog
+EEF1G,MK/E prog
+NKAIN2,MK/E prog
+HSP90AB1,MK/E prog
+RPLP0,MK/E prog
+RPS18,MK/E prog
+LRBA,MK/E prog
+RPS4X,MK/E prog
+SLC40A1,MK/E prog
+STON2,MK/E prog
+RPS3,MK/E prog
+SOX4,MK/E prog
+GRB10,MK/E prog
+RPS3A,MK/E prog
+DNAH14,MK/E prog
+PHTF1,MK/E prog
+RPS23,MK/E prog
+RNF24,MK/E prog
+AC069410.1,MK/E prog
+ERG,MK/E prog
+PTH2R,MK/E prog
+RPS8,MK/E prog
+CCDC26,MK/E prog
+MEIS1,MK/E prog
+RPL5,MK/E prog
+RPL37A,MK/E prog
+SLC4A1,Normoblast
+SLC25A37,Normoblast
+SOX6,Normoblast
+ANK1,Normoblast
+TSPAN5,Normoblast
+HBA2,Normoblast
+HBB,Normoblast
+HECTD4,Normoblast
+HBA1,Normoblast
+TRAK2,Normoblast
+SPTA1,Normoblast
+TOP1,Normoblast
+SNCA,Normoblast
+MAN1A1,Normoblast
+WNK1,Normoblast
+RAPGEF2,Normoblast
+HBD,Normoblast
+SPECC1,Normoblast
+XPO7,Normoblast
+EPB41,Normoblast
+MARCH3,Normoblast
+MARCH8,Normoblast
+CPEB4,Normoblast
+USP15,Normoblast
+TMEM131L,Normoblast
+SGMS1,Normoblast
+TFRC,Normoblast
+UBE2H,Normoblast
+SLC2A1,Normoblast
+BMP2K,Normoblast
+CAT,Normoblast
+MACO1,Normoblast
+ALAS2,Normoblast
+CDC27,Normoblast
+GCLC,Normoblast
+GPCPD1,Normoblast
+HERC1,Normoblast
+USP32,Normoblast
+JAZF1,Normoblast
+SLC22A23,Normoblast
+ARHGEF12,Normoblast
+MARK3,Normoblast
+EPB42,Normoblast
+AC079804.3,Normoblast
+RB1CC1,Normoblast
+RHAG,Normoblast
+AC069410.1,Normoblast
+DENND4A,Normoblast
+ABCC4,Normoblast
+CR1L,Normoblast
+IGKC,Plasma cell
+FNDC3B,Plasma cell
+IFNG-AS1,Plasma cell
+IGLC2,Plasma cell
+IGHA1,Plasma cell
+MZB1,Plasma cell
+TXNDC5,Plasma cell
+SEL1L3,Plasma cell
+DENND5B,Plasma cell
+FUT8,Plasma cell
+FBXW7,Plasma cell
+HSP90B1,Plasma cell
+JCHAIN,Plasma cell
+FNDC3A,Plasma cell
+IGHG1,Plasma cell
+ELL2,Plasma cell
+SSR4,Plasma cell
+CARMIL1,Plasma cell
+EIF2AK3,Plasma cell
+MYO1D,Plasma cell
+TP53INP1,Plasma cell
+TBC1D9,Plasma cell
+GLCCI1,Plasma cell
+AL589693.1,Plasma cell
+ANKRD28,Plasma cell
+AC008014.1,Plasma cell
+COBLL1,Plasma cell
+TXNDC11,Plasma cell
+MEF2C,Plasma cell
+TPD52,Plasma cell
+NCOA3,Plasma cell
+SEC24D,Plasma cell
+GAB1,Plasma cell
+BMP6,Plasma cell
+RASGRP3,Plasma cell
+TTC28,Plasma cell
+GLS,Plasma cell
+TENT5C,Plasma cell
+VOPP1,Plasma cell
+SLC41A2,Plasma cell
+AC078883.1,Plasma cell
+LMAN1,Plasma cell
+POU2AF1,Plasma cell
+SLC44A1,Plasma cell
+PTPN1,Plasma cell
+OSBPL10,Plasma cell
+TMEM156,Plasma cell
+CD38,Plasma cell
+TMC3-AS1,Plasma cell
+MAN1A1,Plasma cell
+NFIA,Proerythroblast
+SLC25A21,Proerythroblast
+KIAA1211,Proerythroblast
+MBOAT2,Proerythroblast
+CDC42BPA,Proerythroblast
+LTBP1,Proerythroblast
+TFRC,Proerythroblast
+PTH2R,Proerythroblast
+MIR924HG,Proerythroblast
+ANK1,Proerythroblast
+CD36,Proerythroblast
+ZDHHC14,Proerythroblast
+FAM13A,Proerythroblast
+LINC01151,Proerythroblast
+CA1,Proerythroblast
+CENPP,Proerythroblast
+SLC39A8,Proerythroblast
+CDK6,Proerythroblast
+NBAS,Proerythroblast
+TAFA2,Proerythroblast
+CCDC26,Proerythroblast
+NMNAT3,Proerythroblast
+DIAPH3,Proerythroblast
+PRKAR2B,Proerythroblast
+PRDX2,Proerythroblast
+CYTOR,Proerythroblast
+ENOSF1,Proerythroblast
+FHIT,Proerythroblast
+PIP5K1B,Proerythroblast
+RPLP0,Proerythroblast
+RPS2,Proerythroblast
+BLVRB,Proerythroblast
+KEL,Proerythroblast
+TFR2,Proerythroblast
+HIST1H1D,Proerythroblast
+DNAJC6,Proerythroblast
+PRKDC,Proerythroblast
+RPL8,Proerythroblast
+POLQ,Proerythroblast
+RPL7A,Proerythroblast
+POLE2,Proerythroblast
+HMGB1,Proerythroblast
+RIF1,Proerythroblast
+AC069410.1,Proerythroblast
+ATAD5,Proerythroblast
+PKP4,Proerythroblast
+ADAMTS3,Proerythroblast
+AMMECR1,Proerythroblast
+SNHG3,Proerythroblast
+MYH10,Proerythroblast
+SLC8A1,cDC2
+NEGR1,cDC2
+CD74,cDC2
+VIM,cDC2
+SAMHD1,cDC2
+HDAC9,cDC2
+CST3,cDC2
+HLA-DRA,cDC2
+HLA-DRB1,cDC2
+PABPC1,cDC2
+HLA-DPB1,cDC2
+LYZ,cDC2
+AREG,cDC2
+RTN1,cDC2
+CIITA,cDC2
+LRMDA,cDC2
+CCSER1,cDC2
+HLA-DQA1,cDC2
+ALCAM,cDC2
+FLT3,cDC2
+LRRFIP1,cDC2
+SULF2,cDC2
+HIP1,cDC2
+WDFY2,cDC2
+PLXDC2,cDC2
+ANXA1,cDC2
+RUNX2,cDC2
+CCDC88A,cDC2
+HLA-DPA1,cDC2
+NIBAN1,cDC2
+ACTB,cDC2
+HLA-DQB1,cDC2
+UVRAG,cDC2
+GPR183,cDC2
+PAK1,cDC2
+RAB31,cDC2
+AC009093.2,cDC2
+ACTG1,cDC2
+RAB11FIP1,cDC2
+DST,cDC2
+CALCRL,cDC2
+APAF1,cDC2
+ADAM28,cDC2
+DOCK5,cDC2
+ST18,cDC2
+JAK2,cDC2
+CD86,cDC2
+DTNA,cDC2
+ETV6,cDC2
+MAML3,cDC2

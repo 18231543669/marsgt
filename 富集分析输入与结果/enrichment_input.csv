@@ -1,0 +1,21 @@
+Description,RichFactor,pvalue,Count
+fatty acid beta-oxidation,0.118421053,4.45e-12,9
+fatty acid catabolic process,0.085714286,8.68e-11,9
+fatty acid oxidation,0.082568807,1.22e-10,9
+lipid oxidation,0.077586207,2.14e-10,9
+small molecule catabolic process,0.033505155,5.77e-10,13
+monocarboxylic acid catabolic process,0.06870229,6.37e-10,9
+organic acid catabolic process,0.044,8.17e-10,11
+carboxylic acid catabolic process,0.044,8.17e-10,11
+lipid modification,0.050761421,1.29e-09,10
+cellular lipid catabolic process,0.045045045,4.1e-09,10
+fatty acid metabolic process,0.030456853,8.34e-09,12
+mesenchyme morphogenesis,0.105263158,4.11e-08,6
+fatty acid beta-oxidation using acyl-CoA dehydrogenase,0.333333333,6.16e-08,4
+lipid catabolic process,0.03030303,1.74e-07,10
+activin receptor signaling pathway,0.113636364,4.01e-07,5
+focal adhesion assembly,0.069767442,4.93e-07,6
+cell-substrate junction assembly,0.0625,9.47e-07,6
+cell-substrate junction organization,0.058252427,1.43e-06,6
+regulation of activin receptor signaling pathway,0.153846154,1.79e-06,4
+response to xenobiotic stimulus,0.027272727,2.38e-06,20
