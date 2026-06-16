@@ -5,6 +5,7 @@
 """
 
 import os
+from datetime import datetime
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
@@ -17,6 +18,7 @@ BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 METASCAPE_EXCEL = os.path.join(BASE_DIR, "富集分析输入与结果", "metascape_result.tyffnh9dr (1).xlsx")
 OUT_DIR = os.path.join(BASE_DIR, "富集分析图片")
 os.makedirs(OUT_DIR, exist_ok=True)
+RUN_TIMESTAMP = datetime.now().strftime("%Y%m%d_%H%M%S")
 
 # 每个簇/列表取 Top N 通路
 TOP_N_PATHWAYS = 15
@@ -84,7 +86,7 @@ def plot_go_barplot(df_go, list_name="All"):
 
     plt.tight_layout()
     safe_name = list_name.replace(" ", "_").replace("/", "-")
-    out_path = os.path.join(OUT_DIR, f"GO_Barplot_{safe_name}.png")
+    out_path = os.path.join(OUT_DIR, f"GO_Barplot_{safe_name}_{RUN_TIMESTAMP}.png")
     plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close()
     print(f"✅ GO 柱状图已保存: {out_path}")
@@ -181,7 +183,7 @@ def plot_kegg_bubble(df_kegg, list_name="All"):
 
     plt.tight_layout()
     safe_name = list_name.replace(" ", "_").replace("/", "-")
-    out_path = os.path.join(OUT_DIR, f"KEGG_Bubble_{safe_name}.png")
+    out_path = os.path.join(OUT_DIR, f"KEGG_Bubble_{safe_name}_{RUN_TIMESTAMP}.png")
     plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close()
     print(f"✅ KEGG 气泡图已保存: {out_path}")

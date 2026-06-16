@@ -5,12 +5,14 @@ from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.cm import ScalarMappable
 import numpy as np
 import os
+from datetime import datetime
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_DIR = os.path.abspath(os.path.join(SCRIPT_DIR, "..", ".."))
 INPUT_DIR = os.path.join(PROJECT_DIR, "富集分析输入与结果")
 FIG_DIR = os.path.join(PROJECT_DIR, "富集分析图片")
 os.makedirs(FIG_DIR, exist_ok=True)
+RUN_TIMESTAMP = datetime.now().strftime("%Y%m%d_%H%M%S")
 
 # 字体设置
 matplotlib.rcParams['font.family'] = 'sans-serif'
@@ -101,9 +103,11 @@ ax.spines['top'].set_visible(False)
 ax.spines['right'].set_visible(False)
 
 plt.tight_layout()
-plt.savefig(os.path.join(FIG_DIR, 'enrichment_bubble.png'), dpi=200, bbox_inches='tight',
+png_path = os.path.join(FIG_DIR, f'enrichment_bubble_{RUN_TIMESTAMP}.png')
+pdf_path = os.path.join(FIG_DIR, f'enrichment_bubble_{RUN_TIMESTAMP}.pdf')
+plt.savefig(png_path, dpi=200, bbox_inches='tight',
             facecolor='white', edgecolor='none')
-plt.savefig(os.path.join(FIG_DIR, 'enrichment_bubble.pdf'), bbox_inches='tight',
+plt.savefig(pdf_path, bbox_inches='tight',
             facecolor='white', edgecolor='none')
 plt.close()
-print('Done: enrichment_bubble.png, enrichment_bubble.pdf')
+print(f'Done: {png_path}, {pdf_path}')

@@ -6,6 +6,7 @@
 """
 
 import os
+from datetime import datetime
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
@@ -16,6 +17,7 @@ BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 METASCAPE_EXCEL = os.path.join(BASE_DIR, "富集分析输入与结果", "metascape_result.tyffnh9dr (1).xlsx")
 OUT_DIR = os.path.join(BASE_DIR, "富集分析图片")
 os.makedirs(OUT_DIR, exist_ok=True)
+RUN_TIMESTAMP = datetime.now().strftime("%Y%m%d_%H%M%S")
 
 # 每个簇取 Top N
 TOP_N_PER_GROUP = 5
@@ -132,7 +134,7 @@ def plot_summary_go_barplot():
         ax.spines[spine].set_visible(False)
 
     plt.tight_layout()
-    out_path = os.path.join(OUT_DIR, "GO_Summary_AllClusters.png")
+    out_path = os.path.join(OUT_DIR, f"GO_Summary_AllClusters_{RUN_TIMESTAMP}.png")
     plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close()
     print(f"✅ 汇总 GO 柱状图已保存: {out_path}")
@@ -201,7 +203,7 @@ def plot_summary_go_by_cluster():
 
     plt.suptitle("GO Biological Processes Enrichment by Cluster", fontsize=14, fontweight="bold", y=1.0)
     plt.tight_layout()
-    out_path = os.path.join(OUT_DIR, "GO_ByCluster_Faceted.png")
+    out_path = os.path.join(OUT_DIR, f"GO_ByCluster_Faceted_{RUN_TIMESTAMP}.png")
     plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close()
     print(f"✅ 分面 GO 柱状图已保存: {out_path}")

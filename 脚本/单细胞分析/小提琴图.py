@@ -8,6 +8,7 @@
 """
 
 import os
+from datetime import datetime
 import numpy as np
 import pandas as pd
 import scipy.io as sio
@@ -22,13 +23,26 @@ from sklearn.preprocessing import MinMaxScaler
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_DIR = os.path.abspath(os.path.join(SCRIPT_DIR, "..", ".."))
 DATA_DIR = os.path.join(PROJECT_DIR, "数据集")
-OUT_DIR = os.path.join(PROJECT_DIR, "稀有细胞原始归一化结果")
+OUT_DIR = os.path.join(PROJECT_DIR, "小提琴图")
 os.makedirs(OUT_DIR, exist_ok=True)
+RUN_TIMESTAMP = datetime.now().strftime("%Y%m%d_%H%M%S")
+RUN_OUT_DIR = os.path.join(OUT_DIR, RUN_TIMESTAMP)
+os.makedirs(RUN_OUT_DIR, exist_ok=True)
 
 RARE_THRESHOLD = 500          # 稀有细胞阈值：细胞数 < 500
 N_TOP_PER_CLUSTER = 5         # 每个稀有簇取 Top5 候选
 FINAL_TOP_N = 20              # 最终保留约 20 个基因
 N_CANDIDATE = 500             # t检验候选基因数
+
+# 只影响热图展示，不改变原始表达矩阵和 marker 表。
+HEATMAP_LOW_PERCENTILE = 5
+HEATMAP_HIGH_PERCENTILE = 95
+HEATMAP_DISPLAY_GAMMA = 0.70
+
+# 小提琴图尺寸：全部细胞簇较多，适当压缩宽度，避免图片过长。
+RARE_VIOLIN_WIDTH_PER_CLUSTER = 1.25
+ALL_VIOLIN_WIDTH_PER_CLUSTER = 0.78
+MAX_ALL_VIOLIN_WIDTH = 18
 
 # ====================== 数据读取 ======================
 def load_data():
@@ -197,8 +211,12 @@ def _build_heatmap_data(expr_csr, gene_names, labels_arr, marker_df, target_indi
         for lab in np.unique(color_labels)
     ]
 
-    scaler = MinMaxScaler()
-    heat_mat_norm = scaler.fit_transform(heat_mat.T).T
+    log_mat = np.log1p(heat_mat)
+    row_low = np.percentile(log_mat, HEATMAP_LOW_PERCENTILE, axis=1, keepdims=True)
+    row_high = np.percentile(log_mat, HEATMAP_HIGH_PERCENTILE, axis=1, keepdims=True)
+    denom = np.where(row_high - row_low == 0, 1, row_high - row_low)
+    heat_mat_norm = np.clip((log_mat - row_low) / denom, 0, 1)
+    heat_mat_norm = np.power(heat_mat_norm, HEATMAP_DISPLAY_GAMMA)
     heat_mat_norm = pd.DataFrame(heat_mat_norm, index=selected_genes)
 
     return heat_mat_norm, sample_colors, legend_elements, label_map
@@ -262,9 +280,10 @@ def plot_rare_heatmap(expr_csr, gene_names, labels_arr, marker_df, rare_clusters
         g.cax.set_position([0.1, 0.05, 0.02, 0.6])
         g.cax.set_ylabel("Expression Level", rotation=90, labelpad=10, fontsize=12)
 
-    plt.savefig(os.path.join(OUT_DIR, "Rare_Cell_Heatmap.png"), dpi=300, bbox_inches="tight")
+    out_path = os.path.join(RUN_OUT_DIR, "Rare_Cell_Heatmap.png")
+    plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close()
-    print("稀有细胞热图已保存")
+    print(f"稀有细胞热图已保存: {out_path}")
 
 
 def plot_all_cell_heatmap(expr_csr, gene_names, labels_arr, marker_df, rare_clusters):
@@ -330,9 +349,10 @@ def plot_all_cell_heatmap(expr_csr, gene_names, labels_arr, marker_df, rare_clus
         g.cax.set_position([0.1, 0.05, 0.02, 0.6])
         g.cax.set_ylabel("Expression Level", rotation=90, labelpad=10, fontsize=12)
 
-    plt.savefig(os.path.join(OUT_DIR, "All_Cell_Heatmap.png"), dpi=300, bbox_inches="tight")
+    out_path = os.path.join(RUN_OUT_DIR, "All_Cell_Heatmap.png")
+    plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close()
-    print("所有细胞热图已保存")
+    print(f"所有细胞热图已保存: {out_path}")
 
 
 # ====================== 绘制矩阵式小提琴图 ======================
@@ -373,7 +393,12 @@ def plot_violin(expr_csr, gene_names, labels_arr, marker_df, rare_clusters, all_
     n_clusters = len(ordered_clusters)
 
     # 创建图形与 GridSpec
-    fig = plt.figure(figsize=(max(14, n_clusters * 1.3), max(10, n_genes * 0.7)))
+    if all_cells:
+        fig_width = min(MAX_ALL_VIOLIN_WIDTH, max(14, n_clusters * ALL_VIOLIN_WIDTH_PER_CLUSTER))
+    else:
+        fig_width = max(10, n_clusters * RARE_VIOLIN_WIDTH_PER_CLUSTER)
+    fig_height = max(9, n_genes * 0.62)
+    fig = plt.figure(figsize=(fig_width, fig_height))
     from matplotlib.gridspec import GridSpec
     gs = GridSpec(
         n_genes + 2, n_clusters + 1,
@@ -466,9 +491,10 @@ def plot_violin(expr_csr, gene_names, labels_arr, marker_df, rare_clusters, all_
     )
 
     fig.suptitle(title, y=1.02, fontsize=14)
-    plt.savefig(os.path.join(OUT_DIR, out_name), dpi=300, bbox_inches="tight")
+    out_path = os.path.join(RUN_OUT_DIR, out_name)
+    plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close()
-    print(f"{'全部细胞' if all_cells else '稀有细胞'}小提琴图已保存")
+    print(f"{'全部细胞' if all_cells else '稀有细胞'}小提琴图已保存: {out_path}")
 
 
 # ====================== 主流程 ======================
@@ -483,10 +509,12 @@ if __name__ == "__main__":
     selected_df = find_rare_markers(expr_csr, gene_names, labels_arr, rare_clusters)
     final_df = dedup_and_select(selected_df)
 
-    final_df.to_csv(os.path.join(OUT_DIR, "Rare_Cell_Top20_Markers.csv"), index=False, encoding="utf-8-sig")
+    marker_path = os.path.join(RUN_OUT_DIR, "Rare_Cell_Top20_Markers.csv")
+    final_df.to_csv(marker_path, index=False, encoding="utf-8-sig")
+    print(f"Marker 表已保存: {marker_path}")
     plot_rare_heatmap(expr_csr, gene_names, labels_arr, final_df, rare_clusters)
     plot_all_cell_heatmap(expr_csr, gene_names, labels_arr, final_df, rare_clusters)
     plot_violin(expr_csr, gene_names, labels_arr, final_df, rare_clusters, all_cells=False)
     plot_violin(expr_csr, gene_names, labels_arr, final_df, rare_clusters, all_cells=True)
 
-    print(f"\n全部完成！结果保存在：{OUT_DIR}")
+    print(f"\n全部完成！结果保存在：{RUN_OUT_DIR}")
