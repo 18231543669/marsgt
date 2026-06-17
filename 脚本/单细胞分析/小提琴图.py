@@ -38,6 +38,7 @@ N_CANDIDATE = 500             # t检验候选基因数
 HEATMAP_LOW_PERCENTILE = 5
 HEATMAP_HIGH_PERCENTILE = 95
 HEATMAP_DISPLAY_GAMMA = 0.70
+HEATMAP_CMAP_COLORS = ["#3A83B0", "#F8F4F1", "#D98578"]
 
 # 小提琴图尺寸：全部细胞簇较多，适当压缩宽度，避免图片过长。
 RARE_VIOLIN_WIDTH_PER_CLUSTER = 1.25
@@ -240,7 +241,7 @@ def plot_rare_heatmap(expr_csr, gene_names, labels_arr, marker_df, rare_clusters
         expr_csr, gene_names, labels_arr, marker_df, sorted_idx, sorted_labels, sorted_labels
     )
 
-    gene_cmap = sns.blend_palette(["#3A83B0", "#f5f5f5", "#DF464A"], as_cmap=True)
+    gene_cmap = sns.blend_palette(HEATMAP_CMAP_COLORS, as_cmap=True)
     plt.rcParams['axes.facecolor'] = 'white'
     plt.rcParams['figure.facecolor'] = 'white'
 
@@ -309,7 +310,7 @@ def plot_all_cell_heatmap(expr_csr, gene_names, labels_arr, marker_df, rare_clus
         expr_csr, gene_names, labels_arr, marker_df, sorted_idx, sorted_labels, sorted_labels
     )
 
-    gene_cmap = sns.blend_palette(["#3A83B0", "#f5f5f5", "#DF464A"], as_cmap=True)
+    gene_cmap = sns.blend_palette(HEATMAP_CMAP_COLORS, as_cmap=True)
     plt.rcParams['axes.facecolor'] = 'white'
     plt.rcParams['figure.facecolor'] = 'white'
 
