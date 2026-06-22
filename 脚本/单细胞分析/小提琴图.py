@@ -2,7 +2,7 @@
 """
 单细胞稀有细胞热图（原始版本）
 - 从 sub_label.txt 读取簇标签
-- 按细胞数 < 500 筛选稀有细胞簇
+- 按用户确认的 7 个细胞类型筛选稀有细胞簇
 - 稀有簇 vs 其他稀有簇做差异分析
 - 按行归一化（有白色过渡效果）
 """
@@ -29,7 +29,16 @@ RUN_TIMESTAMP = datetime.now().strftime("%Y%m%d_%H%M%S")
 RUN_OUT_DIR = os.path.join(OUT_DIR, RUN_TIMESTAMP)
 os.makedirs(RUN_OUT_DIR, exist_ok=True)
 
-RARE_THRESHOLD = 500          # 稀有细胞阈值：细胞数 < 500
+RARE_CLUSTER_MAP = {
+    15: "ILC",
+    16: "Lymph prog",
+    8: "MK/E prog",
+    18: "Normoblast",
+    21: "Plasma cell",
+    10: "Proerythroblast",
+    12: "cDC2",
+}
+RARE_CLUSTERS = list(RARE_CLUSTER_MAP.values())
 N_TOP_PER_CLUSTER = 5         # 每个稀有簇取 Top5 候选
 FINAL_TOP_N = 20              # 最终保留约 20 个基因
 N_CANDIDATE = 500             # t检验候选基因数
@@ -60,7 +69,7 @@ def load_data():
     if len(gene_names) > n_genes:
         gene_names = gene_names[:n_genes]
 
-    print("读取细胞簇标签...")
+    print("读取细胞簇文本标签...")
     with open(os.path.join(DATA_DIR, "sub_label.txt"), "r", encoding="utf-8") as f:
         labels = np.array([line.strip() for line in f.readlines()])
     if len(labels) > n_cells:
@@ -71,17 +80,23 @@ def load_data():
 
 # ====================== 稀有细胞筛选 ======================
 def get_rare_clusters(labels_arr):
-    """按细胞数阈值筛选稀有细胞簇"""
+    """根据用户确认的细胞类型名称筛选稀有细胞簇。"""
     unique, counts = np.unique(labels_arr, return_counts=True)
+    count_map = dict(zip(unique, counts))
     print("\n=== 各簇细胞数统计 ===")
-    for u, c in sorted(zip(unique, counts), key=lambda x: x[1]):
-        marker = "  <-- 稀有" if c < RARE_THRESHOLD else ""
-        print(f"{u:20s} : {c:5d}{marker}")
+    for cluster, count in sorted(zip(unique, counts), key=lambda x: x[1]):
+        marker = "  <-- 稀有" if cluster in RARE_CLUSTERS else ""
+        print(f"{cluster:20s} : {count:5d}{marker}")
 
-    rare_clusters = unique[counts < RARE_THRESHOLD]
-    print(f"\n筛选出 {len(rare_clusters)} 个稀有细胞簇（< {RARE_THRESHOLD} 细胞）")
-    for r in rare_clusters:
-        print(f"   {r}")
+    missing = [cluster for cluster in RARE_CLUSTERS if cluster not in count_map]
+    if missing:
+        print(f"\n警告：以下稀有细胞类型未在 sub_label.txt 中找到：{missing}")
+
+    rare_clusters = np.array([cluster for cluster in RARE_CLUSTERS if cluster in count_map])
+    print(f"\n用户指定稀有细胞簇：{len(rare_clusters)} 个")
+    for pred_lab, cluster in RARE_CLUSTER_MAP.items():
+        if cluster in count_map:
+            print(f"   Label {pred_lab:2d} -> {cluster} ({count_map[cluster]} cells)")
     return rare_clusters
 
 
@@ -504,7 +519,7 @@ if __name__ == "__main__":
     rare_clusters = get_rare_clusters(labels_arr)
 
     if len(rare_clusters) == 0:
-        print("没有找到稀有细胞簇，请调整 RARE_THRESHOLD")
+        print("没有找到用户指定的稀有细胞簇，请检查 RARE_CLUSTERS 和 sub_label.txt")
         exit(1)
 
     selected_df = find_rare_markers(expr_csr, gene_names, labels_arr, rare_clusters)

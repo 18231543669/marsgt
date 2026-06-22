@@ -22,90 +22,91 @@ DATA_DIR = os.path.join(PROJECT_DIR, "数据集")
 OUT_DIR = os.path.join(PROJECT_DIR, "稀有细胞热图结果")
 os.makedirs(OUT_DIR, exist_ok=True)
 
-# 用户指定的稀有细胞 pred_label 标签（对应图中：ILC, Lymph prog, MK/E prog, Normoblast, Plasma cell, Proerythroblast, cDC2）
-RARE_PRED_LABELS = [15, 16, 8, 18, 21, 10, 12]
+# 用户确认的稀有细胞标签（对应图中 15、16、8、18、21、10、12）
+RARE_CLUSTER_MAP = {
+    15: "ILC",
+    16: "Lymph prog",
+    8: "MK/E prog",
+    18: "Normoblast",
+    21: "Plasma cell",
+    10: "Proerythroblast",
+    12: "cDC2",
+}
+RARE_CLUSTERS = list(RARE_CLUSTER_MAP.values())
 N_TOP_PER_CLUSTER = 3         # 每个稀有簇取 Top3 候选
 FINAL_TOP_N = 20              # 最终保留约 20 个基因
 N_CANDIDATE = 10000           # t检验候选基因数（设大些避免漏掉marker）
 
 # ====================== 数据读取 ======================
 def load_data():
-    print("📖 读取基因表达矩阵...")
+    print("读取基因表达矩阵...")
     with open(os.path.join(DATA_DIR, "sub_gene_cell.mtx"), "rb") as f:
         mtx = sio.mmread(f)
     expr_csr = csr_matrix(mtx)
     n_genes, n_cells = expr_csr.shape
     print(f"   矩阵维度：{n_genes} 基因 × {n_cells} 细胞")
 
-    print("📖 读取基因名...")
+    print("读取基因名...")
     with open(os.path.join(DATA_DIR, "Gene_names.tsv"), "r", encoding="utf-8") as f:
         gene_names = np.array([line.strip() for line in f.readlines()])
     if len(gene_names) > n_genes:
         gene_names = gene_names[:n_genes]
 
-    print("📖 读取细胞簇文本标签...")
+    print("读取细胞簇文本标签...")
     with open(os.path.join(DATA_DIR, "sub_label.txt"), "r", encoding="utf-8") as f:
         text_labels = np.array([line.strip() for line in f.readlines()])
     if len(text_labels) > n_cells:
         text_labels = text_labels[:n_cells]
 
-    print("📖 读取 pred_label 数字标签...")
-    pred_labels = np.load(os.path.join(DATA_DIR, "pred_label.npy"))
-    if len(pred_labels) > n_cells:
-        pred_labels = pred_labels[:n_cells]
-
-    return expr_csr, gene_names, text_labels, pred_labels
+    return expr_csr, gene_names, text_labels
 
 
 # ====================== 稀有细胞筛选 ======================
-def get_rare_clusters(text_labels, pred_labels):
-    """根据用户指定的 pred_label 筛选稀有细胞"""
-    unique_pred, counts = np.unique(pred_labels, return_counts=True)
-    pred_to_text = {}
-    for p in unique_pred:
-        pred_to_text[p] = text_labels[pred_labels == p][0]
-
+def get_rare_clusters(text_labels):
+    """根据用户确认的细胞类型名称筛选稀有细胞。"""
+    unique, counts = np.unique(text_labels, return_counts=True)
+    count_map = dict(zip(unique, counts))
     print("\n=== 各簇细胞数统计 ===")
-    for p, c in sorted(zip(unique_pred, counts), key=lambda x: x[1]):
-        marker = "  <-- 稀有" if p in RARE_PRED_LABELS else ""
-        print(f"Label {p:2d} ({pred_to_text[p]:20s}) : {c:5d}{marker}")
+    for cluster, count in sorted(zip(unique, counts), key=lambda x: x[1]):
+        marker = "  <-- 稀有" if cluster in RARE_CLUSTERS else ""
+        print(f"{cluster:20s} : {count:5d}{marker}")
 
-    rare_pred_labels = np.array([p for p in RARE_PRED_LABELS if p in unique_pred])
-    rare_text_labels = np.array([pred_to_text[p] for p in rare_pred_labels])
-    print(f"\n✅ 用户指定稀有细胞簇：{len(rare_pred_labels)} 个")
-    for p, t in zip(rare_pred_labels, rare_text_labels):
-        print(f"   Label {p:2d} -> {t}")
-    return rare_pred_labels, rare_text_labels
+    rare_text_labels = np.array([cluster for cluster in RARE_CLUSTERS if cluster in count_map])
+    print(f"\n用户指定稀有细胞簇：{len(rare_text_labels)} 个")
+    for pred_lab, cluster in RARE_CLUSTER_MAP.items():
+        if cluster in count_map:
+            print(f"   Label {pred_lab:2d} -> {cluster} ({count_map[cluster]} cells)")
+    return rare_text_labels
 
 
 # ====================== Marker基因筛选 ======================
-def find_rare_markers(expr_csr, gene_names, text_labels, pred_labels, rare_pred_labels, rare_text_labels):
+def find_rare_markers(expr_csr, gene_names, text_labels, rare_text_labels):
     n_genes, n_cells = expr_csr.shape
-    rare_mask = np.isin(pred_labels, rare_pred_labels)
-    rare_pred = pred_labels[rare_mask]
+    rare_mask = np.isin(text_labels, rare_text_labels)
+    rare_labels = text_labels[rare_mask]
     rare_indices = np.where(rare_mask)[0]
 
-    print(f"\n🔍 稀有细胞总数: {len(rare_indices)} / {n_cells}")
+    print(f"\n稀有细胞总数: {len(rare_indices)} / {n_cells}")
 
     markers = []
 
     print(f"\n{'='*80}")
-    print(f"📊 开始稀有簇差异分析：每个稀有簇 vs 所有其他细胞")
+    print("开始稀有簇差异分析：每个稀有簇 vs 所有其他细胞")
     print(f"{'='*80}\n")
 
-    for pred_lab, text_lab in zip(rare_pred_labels, rare_text_labels):
-        cluster_mask = rare_pred == pred_lab
+    for text_lab in rare_text_labels:
+        cluster_mask = rare_labels == text_lab
         cluster_idx = rare_indices[cluster_mask]
         # 差异分析：稀有簇 vs 所有其他细胞
-        other_idx = np.where(pred_labels != pred_lab)[0]
+        other_idx = np.where(text_labels != text_lab)[0]
 
         n_cluster = len(cluster_idx)
         n_other = len(other_idx)
 
-        print(f"---------- 稀有簇 [{text_lab}] (Label {pred_lab}) | 细胞数：{n_cluster} vs {n_other} ----------")
+        print(f"---------- 稀有簇 [{text_lab}] | 细胞数：{n_cluster} vs {n_other} ----------")
 
         if n_cluster < 5:
-            print(f"   ⚠️ 细胞数过少，跳过")
+            print("   细胞数过少，跳过")
             continue
 
         cluster_expr = expr_csr[:, cluster_idx].toarray()
@@ -161,11 +162,11 @@ def find_rare_markers(expr_csr, gene_names, text_labels, pred_labels, rare_pred_
                 found += 1
 
         if found == 0:
-            print(f"   ⚠️ 未找到正向差异基因")
+            print("   未找到正向差异基因")
 
     df = pd.DataFrame(markers)
     print(f"\n{'='*80}")
-    print(f"✅ 稀有簇正向差异基因总数：{len(df)}")
+    print(f"稀有簇正向差异基因总数：{len(df)}")
     print(f"{'='*80}")
     return df
 
@@ -173,7 +174,7 @@ def find_rare_markers(expr_csr, gene_names, text_labels, pred_labels, rare_pred_
 # ====================== 去重并精选Top基因 ======================
 def dedup_and_select(marker_df):
     if marker_df.empty:
-        print("⚠️ 未找到任何差异基因")
+        print("未找到任何差异基因")
         return marker_df
 
     marker_df = marker_df.sort_values("score", ascending=False)
@@ -188,36 +189,34 @@ def dedup_and_select(marker_df):
             break
 
     final_df = pd.DataFrame(selected)
-    print(f"\n📋 最终用于绘图的Top基因：{len(final_df)}")
+    print(f"\n最终用于绘图的Top基因：{len(final_df)}")
     for i, row in final_df.iterrows():
         print(f"{i+1:2d}. {row['gene']:20s} | 所属簇：{row['cluster']:15s} | score={row['score']:.3f}")
     return final_df
 
 
 # ====================== 绘制热图 ======================
-def plot_rare_heatmap(expr_csr, gene_names, text_labels, pred_labels, marker_df, rare_pred_labels, rare_text_labels):
+def plot_rare_heatmap(expr_csr, gene_names, text_labels, marker_df, rare_text_labels):
     if marker_df.empty:
-        print("⚠️ 没有基因可绘制")
+        print("没有基因可绘制")
         return
 
     selected_genes = marker_df["gene"].tolist()
     gene_idx_map = {name: i for i, name in enumerate(gene_names)}
     gene_indices = [gene_idx_map[g] for g in selected_genes]
 
-    rare_mask = np.isin(pred_labels, rare_pred_labels)
-    rare_pred = pred_labels[rare_mask]
+    rare_mask = np.isin(text_labels, rare_text_labels)
+    rare_labels = text_labels[rare_mask]
     rare_indices = np.where(rare_mask)[0]
 
     # 按用户指定的稀有标签顺序排序
-    sort_order = np.argsort([list(rare_pred_labels).index(p) for p in rare_pred])
+    sort_order = np.argsort([list(rare_text_labels).index(label) for label in rare_labels])
     sorted_idx = rare_indices[sort_order]
-    sorted_pred = rare_pred[sort_order]
 
     heat_mat = expr_csr[gene_indices, :][:, sorted_idx].toarray()
 
-    unique_pred = rare_pred_labels
     unique_text = rare_text_labels
-    cluster_palette = sns.color_palette("Set3", len(unique_pred))
+    cluster_palette = sns.color_palette("Set3", len(unique_text))
     label_map = {text: cluster_palette[i] for i, text in enumerate(unique_text)}
     sample_colors = [label_map[text_labels[i]] for i in sorted_idx]
 
@@ -235,8 +234,8 @@ def plot_rare_heatmap(expr_csr, gene_names, text_labels, pred_labels, marker_df,
     heat_mat_norm = scaler.fit_transform(heat_mat.T).T
     heat_mat_norm = pd.DataFrame(heat_mat_norm, index=selected_genes)
 
-    print("\n🎨 绘制稀有细胞热图...")
-    fig_width = max(8, len(unique_pred) * 1.5)
+    print("\n绘制稀有细胞热图...")
+    fig_width = max(8, len(unique_text) * 1.5)
     g = sns.clustermap(
         heat_mat_norm,
         cmap=gene_cmap,
@@ -252,7 +251,7 @@ def plot_rare_heatmap(expr_csr, gene_names, text_labels, pred_labels, marker_df,
     g.fig.legend(
         handles=legend_elements,
         loc='upper center',
-        ncol=min(len(unique_pred), 6),
+        ncol=min(len(unique_text), 6),
         bbox_to_anchor=(0.5, 1.0),
         frameon=False,
         fontsize=10
@@ -273,22 +272,22 @@ def plot_rare_heatmap(expr_csr, gene_names, text_labels, pred_labels, marker_df,
 
     plt.savefig(os.path.join(OUT_DIR, "Rare_Cell_Heatmap.png"), dpi=300, bbox_inches="tight")
     plt.close()
-    print("✅ 稀有细胞热图已保存")
+    print("稀有细胞热图已保存")
 
 
 # ====================== 主流程 ======================
 if __name__ == "__main__":
-    expr_csr, gene_names, text_labels, pred_labels = load_data()
-    rare_pred_labels, rare_text_labels = get_rare_clusters(text_labels, pred_labels)
+    expr_csr, gene_names, text_labels = load_data()
+    rare_text_labels = get_rare_clusters(text_labels)
 
-    if len(rare_pred_labels) == 0:
-        print("⚠️ 没有找到稀有细胞簇")
+    if len(rare_text_labels) == 0:
+        print("没有找到稀有细胞簇")
         exit(1)
 
-    selected_df = find_rare_markers(expr_csr, gene_names, text_labels, pred_labels, rare_pred_labels, rare_text_labels)
+    selected_df = find_rare_markers(expr_csr, gene_names, text_labels, rare_text_labels)
     final_df = dedup_and_select(selected_df)
 
     final_df.to_csv(os.path.join(OUT_DIR, "Rare_Cell_Top20_Markers.csv"), index=False, encoding="utf-8-sig")
-    plot_rare_heatmap(expr_csr, gene_names, text_labels, pred_labels, final_df, rare_pred_labels, rare_text_labels)
+    plot_rare_heatmap(expr_csr, gene_names, text_labels, final_df, rare_text_labels)
 
-    print(f"\n🎉 全部完成！结果保存在：{OUT_DIR}")
+    print(f"\n全部完成！结果保存在：{OUT_DIR}")
